@@ -71,7 +71,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
       - id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.IMAGE }}
           # The chart's default tag is its appVersion, i.e. the tag without the "v".
