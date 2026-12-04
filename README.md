@@ -204,6 +204,16 @@ kubectl apply -k deploy/k8s/overlays/dev         # Kubernetes, with Kustomize
 | `xdp/` | the eBPF program and its loader (a separate Go module) |
 | `deploy/` | Helm chart, Kustomize, Kubernetes resources, Prometheus alerts, Gateway API examples |
 
+## Known limits
+
+- **During a Redis outage, each copy gets 1/n of the budget.** That assumes the load balancer spreads
+  traffic evenly. If one tenant's traffic all lands on one copy, that tenant gets less than its full
+  budget until Redis is back. This errs on the safe side on purpose.
+- **The XDP fast path is Linux only.** It needs Linux 5.9+ and root, or `CAP_BPF` plus
+  `CAP_NET_ADMIN`. Everywhere else the gateway still enforces bans, just in user space.
+- **If the XDP loader stops, the fast path fails open.** Bans already in the kernel still expire on
+  time, and the gateway keeps enforcing them.
+
 ## Develop
 
 ```bash
